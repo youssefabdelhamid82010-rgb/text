@@ -1,0 +1,458 @@
+/* 📱 كود الإجبار الشامل: جعل كل شيء يأخذ 100% من عرض شاشة الموبايل */
+@media only screen and (max-width: 600px) {
+    
+    html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important; /* إلغاء الحواف تماماً لتلتصق العناصر بالشاشة */
+        box-sizing: border-box !important;
+        overflow-x: hidden !important; /* منع أي اهتزاز أو تمرير جانبي */
+    }
+
+    /* جعل الحاوية الرئيسية وكل الـ divs تأخذ 100% كاملة */
+    div, form, .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* صندوق البحث: يفرش بعرض الشاشة 100% */
+    input[type="text"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        margin: 10px 0 !important;
+        padding: 12px !important;
+        border-radius: 0 !important; /* حواف مستقيمة لتلتحم بجوانب الهاتف */
+    }
+    
+    /* زر البحث: يأخذ 100% كاملة */
+    button {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        margin: 5px 0 !important;
+        padding: 12px !important;
+        border-radius: 0 !important;
+    }
+
+    /* حاوية الصورة: تمتد 100% بعرض الهاتف */
+    #image-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 15px 0 !important;
+        padding: 0 !important;
+    }
+
+    /* الصورة نفسها: تفرش الشاشة بالكامل 100% بدون أي قيود */
+    #image-container img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        position: relative !important;
+        left: 0 !important;
+        top: 0 !important;
+        border-radius: 0 !important; /* إلغاء دوران الحواف لتملأ الزوايا */
+    }
+
+    /* العناوين ونصوص القصص السياحية: تأخذ 100% من العرض وتصطف بشكل متناسق */
+    h3, p, span, [id^="msg"], [id^="msgBox"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        padding: 10px 15px !important; /* ترك مسافة صغيرة للنصوص فقط من الداخل لكي تكون مقروءة ومريحة للعين */
+        margin: 5px 0 !important;
+        word-wrap: break-word !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   1. المتغيرات والألوان الملكية المعتمدة (Royal Gold Theme)
+   ========================================================================== */
+:root {
+    /* درجات اللون الذهبي الملكي السائد */
+    --gold-primary: #D4AF37;   /* الذهبي النقي الفرعوني */
+    --gold-light: #F3E5AB;     /* الذهبي العاجي الهادئ */
+    --gold-dark: #996515;      /* الذهب العتيق الفاخر للنصوص */
+    
+    /* إعدادات الوضع الفاتح الافتراضي (Light Mode) */
+    --bg-body: #FDFBF7;        /* خلفية بيضاء عاجية ملكية مريحة */
+    --card-bg: #FFFFFF;        /* خلفية الكروت الصافية */
+    --text-main: #2C2519;      /* نص بني داكن متناسق مع الذهب */
+    --border-color: #E6D7B8;   /* حدود ذهبية ناعمة */
+    --shadow-color: rgba(153, 101, 21, 0.15);
+}
+
+/* فئة التحكم بالوضع الداكن الفخم (Dark Mode) */
+body.dark-mode {
+    --bg-body: #0C0A07;        /* أسود ملكي مائل لعمق الليل */
+    --card-bg: #17140E;        /* كروت داكنة فخمة */
+    --text-main: #F5EFEB;      /* نصوص فاتحة ناصعة */
+    --border-color: #4A3B20;   /* حدود داكنة متناغمة */
+    --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   2. التنسيقات العامة والـ Body
+   ========================================================================== */
+body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-weight: bold;
+    line-height: 1.6;
+    padding: 20px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ==========================================================================
+   3. العناوين والنصوص الملكية (تم إصلاح ظهورها في الوضع الداكن)
+   ========================================================================== */
+h1 {
+    font-size: 65px;
+    line-height: 1.8;
+    color: var(--text-main);
+    margin: 30px auto;
+    padding: 15px 40px;      
+    border: 6px double var(--gold-primary); 
+    border-radius: 20px 0px;   
+    background-color: var(--card-bg); 
+    box-shadow: 6px 6px 0px var(--gold-dark);
+    text-align: center;
+    display: block;         
+    width: fit-content;     
+    text-shadow: 1px 1px 4px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+h1:hover {
+    transform: scale(1.02);
+    box-shadow: 8px 8px 0px var(--gold-primary);
+}
+
+/* حل مشكلة اختفاء الكلام الفرعي تحت العنوان في الوضع الداكن */
+h2 {
+    font-size: 40px;
+    line-height: 1.6;
+    color: var(--gold-dark);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    transition: color 0.4s ease;
+}
+body.dark-mode h2 { 
+    color: var(--gold-light) !important; 
+}
+
+h3, h4 {
+    font-size: 26px;
+    line-height: 1.6;
+    color: var(--gold-dark);
+    margin-top: 20px;
+    transition: color 0.4s ease;
+}
+body.dark-mode h3, body.dark-mode h4 { 
+    color: var(--gold-light) !important; 
+}
+
+h5 {
+    font-size: 28px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-main);
+    margin-top: 45px;
+    opacity: 0.9;
+}
+
+h6 {
+    color: var(--gold-dark); 
+    font-size: 24px; 
+    margin-top: 15px; 
+    margin-bottom: 10px;
+    transition: color 0.4s ease;
+}
+body.dark-mode h6 { 
+    color: var(--gold-light) !important; 
+}
+
+h7 {
+    font-size: 45px;
+    line-height: 1.8;
+    color: var(--gold-dark);
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    text-align: center;
+    border-bottom: 5px solid var(--gold-primary);
+    padding-bottom: 5px;
+    transition: color 0.4s ease;
+}
+body.dark-mode h7 { 
+    color: var(--gold-light) !important; 
+}
+
+p {
+    font-size: 22px;
+    line-height: 1.8;
+    text-align: justify;
+    color: var(--text-main);
+    margin-top: 25px;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   4. تجميع أدوات التحكم (قائمة اللغة وزر المود بجانب بعضهما)
+   ========================================================================== */
+/* حاوية تجمع زر المود وقائمة اللغة في سطر واحد متناسق */
+.controls-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px auto 30px auto;
+    width: fit-content;
+}
+
+/* تخصيص القائمة المنسدلة للغة بجانب زر المود */
+#langSelect {
+    background-color: var(--card-bg) !important;
+    color: var(--text-main) !important;
+    border: 2px solid var(--border-color) !important;
+    border-radius: 30px !important; 
+    padding: 10px 20px !important;
+    font-size: 20px !important;
+    font-weight: bold;
+    cursor: pointer;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+#langSelect:hover {
+    border-color: var(--gold-primary);
+    transform: scale(1.05);
+}
+
+/* تخصيص زر المود ليكون بجانب القائمة تماماً وبنفس الطول */
+#mode {
+    background-color: var(--text-main);
+    color: var(--bg-body);
+    border: 2px solid var(--border-color);
+    border-radius: 30px;
+    height: 50px;  
+    font-size: 20px;
+    padding: 5px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; 
+    margin: 0 !important; 
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+#mode:hover {
+    background-color: var(--gold-primary);
+    color: #ffffff;
+    border-color: var(--gold-dark);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   5. حقل الإدخال وزر البحث
+   ========================================================================== */
+input {
+    display: block;
+    padding: 15px 20px;   
+    font-size: 22px;       
+    width: 100%;          
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 12px;    
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+input:focus, input:hover { 
+    outline: none;    
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+#sendBtn {
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    margin: 25px auto 12px auto;
+    transition: all 0.3s ease;
+    width: 220px; 
+    height: 55px;  
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+#sendBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* ==========================================================================
+   6. شريط التنقل (Navbar) والبنر (تم ترحيل النص للمنطقة الفاضية)
+   ========================================================================== */
+.navbar {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    background-color: var(--card-bg);
+    border-bottom: 3px solid var(--gold-primary);
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    display: block;
+    color: var(--text-main);
+    text-decoration: none;
+    border: none;
+    font-size: 20px;
+    padding: 8px 16px; 
+    transition: all 0.3s ease;
+}
+.nav-links a:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    border-radius: 8px;
+}
+
+.bannar {    
+    position: relative;
+    margin-top: 40px;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 4px solid var(--border-color);
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.bannar img {
+    width: 100%;
+    display: block;
+}
+
+/* تعديل موضع النص ليذهب لليسار تماماً في الحتة الفاضية بعيداً عن وجه الولد */
+.bannar-text {
+    position: absolute;
+    top: 10%;
+    transform: translateY(-50%);
+    left: auto; 
+    right: 10%;
+    color: var(--gold-dark);
+    font-size: 55px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.9);  
+}
+
+/* ==========================================================================
+   7. كروت المعالم وروابط المصادر والمخرجات
+   ========================================================================== */
+a {
+    color: var(--gold-dark);
+    text-decoration: none;
+    border-bottom: 2px dashed var(--gold-primary);
+    font-size: 22px;
+    transition: all 0.3s ease;
+    padding: 2px 5px;
+}
+body.dark-mode a { color: var(--gold-light); }
+a:hover {
+    color: var(--text-main);
+    background-color: var(--gold-light);
+    border-bottom-style: solid;
+    border-radius: 4px;
+}
+
+#badges-container {
+    display: flex; 
+    justify-content: center;
+    gap: 40px; 
+    width: 100%; 
+    margin: 40px 0; 
+    flex-wrap: wrap;
+}
+
+.badge-card {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 6px 15px var(--shadow-color);
+    transition: all 0.3s ease;
+    width: 280px;
+}
+.badge-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold-primary);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.25);
+}
+
+.badge-card img {
+    width: 200px;
+    height: 200px; 
+    object-fit: cover; 
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 4px solid var(--gold-primary);
+}
+
+#messageBox {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-top: 6px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 35px;
+    margin-top: 35px;
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+#msg1, #msg2, #msg3, #msg4 {
+    font-size: 32px;
+    color: var(--gold-dark);
+    text-align: right;
+    margin-top: 20px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 5px;
+    text-decoration: none;
+}

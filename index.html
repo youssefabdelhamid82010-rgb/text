@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head> 
+       <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egypt Landmarks Guide</title>
+    
+    <!-- هنا بنحط رابط أيقونات فونت أوسم المكتشف حديثاً -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <!-- ملف الاستايل بتاعك أنت -->
+    <link rel="stylesheet" href="style.css">
+    </head>
+
+
+    <body>
+        <nav class="navbar">
+            <h4 id="h4"> Menu </h4>        
+            <button type="button" id="mode"> Mode 🌙</button>
+            <div class="nav-links">
+                <a id="nav1" href="#hero"> Home</a><br>
+                <a id="nav2" href="#badges-container"> Gallery </a><br>
+                <a id="nav3" href="#form"> Form </a><br>
+                <a id="nav4" href="#sources"> Sources </a><br>
+                <a id="nav5" href="#bannar"> Bannar </a><br>
+            </div>
+        </nav>
+<br>
+
+<select id="langSelect" style="padding: 8px; border-radius: 5px; cursor: pointer;">
+    <option value="ar">العربية 🌐</option>
+    <option value="en" selected>English 🌐</option>
+</select>
+<div style="clear: both;"></div>
+
+<br>
+<br>
+
+        <h1 id="h1"> Egypt Landmarks Guide </h1>
+        
+        <div id="hero">
+            <div class="hero-text">
+                <h2 id="h2"> From Alexandria to Aswan, Egypt is the cradle of civilizations. </h2>
+                <p id="p"> This website helps you learn about the history of a specific Pharaonic monument, including its origins, founder, purpose of construction, and other important information you might want to know about the site. </p>
+            </div>
+<div id="badges-container">
+  <div class="badge-card">
+    <img src="sphinx.jpeg" alt="Badge 1">
+    <h3 id="h31"> The Sphinx </h3>
+  </div>
+  <div class="badge-card">
+    <img src="pyramids.jpg" alt="Badge 2">
+    <h3 id="h32"> The Pyramids </h3>
+  </div>
+  <div class="badge-card">
+    <img src="grand egyptian museum.jpg" alt="Badge 3">
+    <h3 id="h33">The Grand Egyptian Museum</h3>
+  </div>
+</div>  
+        </div>
+     <div id="form">
+    <h6 id="h6">Enter Landmark Name</h6>
+    
+    <!-- حاوية مرنة مدمجة لتجميع مربع البحث وزر المايك الجديد في سطر واحد -->
+    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+        <!-- حقل الإدخال الأصلي الخاص بك -->
+        <input type="text" id="userInput" placeholder="Enter the name of the tourist attraction" style="flex: 1; padding: 10px;">
+
+            <i class="fas fa-microphone"></i>
+        </button>
+    </div>
+
+    <!-- زر الإرسال الأصلي الخاص بك -->
+    <button type="submit" id="sendBtn"> Submit </button>
+    
+    <!-- باقي صناديق الرسائل وعرض النتائج الخاصة بك دون أي تغيير -->
+    <div id="messages">
+        <div id="messageBox">
+            <div id="image-container"></div>
+            <h2 id="msg1"></h2>
+            <h6 id="msgBox1"></h6>
+            <h2 id="msg2"></h2>
+            <h6 id="msgBox2"></h6>
+            <h2 id="msg3"></h2>
+            <h6 id="msgBox3"></h6>
+            <h2 id="msg4"></h2>
+            <h6 id="msgBox4"></h6>
+            <div id="container"></div>
+        </div>
+    </div>
+</div>
+
+
+
+        <div id="sources">
+            <h7 id="h7"> Sources </h7>
+            <a id="a1" href="http://moc.gov.eg"> 1- The Egyptian Ministry of Culture </a><br>
+            <a id="a2" href="https://mota.gov.eg">2- The Egyptian Ministry of Tourism </a><br>
+            <a id="a3" href="https://www.eeaa.gov.eg/"> 3- The Egyptian Ministry of Environment </a><br>
+            <a id="a4"href="https://www.ekb.eg/"> 4- Egyptian Knowledge Bank </a><br>
+        </div>
+        <div id="bannar">
+        <section class="bannar">
+            <img src="Egypt.png" alt="Egypt">
+            <div class="bannar-text">
+                <h8 id="h8"> Egypt came, <br> then history followed </h8>
+            </div>
+        </section>
+        </div>
+        <h5 id="h5"> With best wishes for a delightful journey through Egypt's history. </h5>
+        <h5 id="h51">© 2026 جميع حقوق النشر محفوظة — Youssef Abdelhamid Ibrahim </h5>
+
+
+        <script src="main .js"></script>
+    </body>
+
+</html>
